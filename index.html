@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects Hub</title>
+    <style>
+      :root {
+        --bg: #030506;
+        --panel: #07110a;
+        --text: #c8ffd7;
+        --line: #35ff7a;
+        --line-soft: rgba(53, 255, 122, 0.45);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 20% 10%, rgba(53, 255, 122, 0.18), transparent 35%),
+          radial-gradient(circle at 80% 30%, rgba(53, 255, 122, 0.12), transparent 40%),
+          linear-gradient(180deg, #010202 0%, var(--bg) 100%);
+      }
+
+      .grid-overlay {
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(53, 255, 122, 0.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(53, 255, 122, 0.08) 1px, transparent 1px);
+        background-size: 26px 26px;
+        pointer-events: none;
+        opacity: 0.35;
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        width: min(100%, 540px);
+        margin: 0 auto;
+        padding: 20px 14px 28px;
+      }
+
+      .hud {
+        padding: 14px;
+        border: 1px solid var(--line);
+        background: rgba(7, 17, 10, 0.82);
+        box-shadow: 0 0 16px var(--line-soft);
+        margin-bottom: 14px;
+      }
+
+      .kicker {
+        margin: 0;
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #95ffb8;
+      }
+
+      h1 {
+        margin: 8px 0 2px;
+        font-size: 1.45rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .subtitle {
+        margin: 0;
+        font-size: 0.82rem;
+        color: #a6ffbf;
+      }
+
+      .project {
+        display: block;
+        width: 100%;
+        text-decoration: none;
+        color: inherit;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        padding: 14px;
+        margin-bottom: 12px;
+        box-shadow: inset 0 0 0 1px rgba(53, 255, 122, 0.18);
+        transform: translateY(10px);
+        opacity: 0;
+        animation: rise 480ms ease forwards;
+      }
+
+      .project:nth-of-type(2) { animation-delay: 70ms; }
+      .project:nth-of-type(3) { animation-delay: 140ms; }
+      .project:nth-of-type(4) { animation-delay: 210ms; }
+      .project:nth-of-type(5) { animation-delay: 280ms; }
+
+      .project-title {
+        margin: 0;
+        font-size: 1rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .project-image {
+        display: block;
+        width: 76px;
+        height: 76px;
+        object-fit: cover;
+        margin: 0;
+        border: 1px solid var(--line);
+        flex: 0 0 auto;
+      }
+
+      .project-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .project-copy {
+        min-width: 0;
+      }
+
+      .project-status {
+        display: inline-block;
+        margin-top: 6px;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #93ffb6;
+      }
+
+      @keyframes rise {
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid-overlay" aria-hidden="true"></div>
+
+    <main>
+      <header class="hud">
+        <p class="kicker">Mobile Command Deck</p>
+        <h1>Projects Hub</h1>
+        <p class="subtitle">Future-ready project skeleton</p>
+      </header>
+
+      <a
+        class="project"
+        href="https://ais-pre-wgpu3wq5jwazikvkxwzulx-560665591253.europe-west2.run.app/"
+        aria-label="Open Pool Counting Camera project"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div class="project-head">
+          <img
+            class="project-image"
+            src="images/POOL.jpeg"
+            alt="Pool counting camera preview"
+          />
+          <div class="project-copy">
+            <h2 class="project-title">Project 01: Pool Counting Camera</h2>
+            <span class="project-status">Status: Live Demo</span>
+          </div>
+        </div>
+      </a>
+
+      <a
+        class="project"
+        href="https://worldcup-friends-betting.onrender.com/"
+        aria-label="Open Sports Betting project"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div class="project-head">
+          <img
+            class="project-image"
+            src="images/SPORT%20BET.jfif"
+            alt="Sports betting project preview"
+          />
+          <div class="project-copy">
+            <h2 class="project-title">Project 02: Sports Betting</h2>
+            <span class="project-status">Status: Live on Render</span>
+          </div>
+        </div>
+      </a>
+
+      <a
+        class="project"
+        href="https://ais-pre-fxu25nxpfunto4no44mrfd-560665591253.europe-west2.run.app/"
+        aria-label="Open Speed Reading app"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div class="project-head">
+          <img
+            class="project-image"
+            src="images/wordsLern.jfif"
+            alt="Speed reading app preview"
+          />
+          <div class="project-copy">
+            <h2 class="project-title">Project 03: Speed Reading App</h2>
+            <span class="project-status">Status: Live Demo</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="project" href="#" aria-label="Open project 04">
+        <h2 class="project-title">Project 04: Core Beacon</h2>
+        <span class="project-status">Status: Placeholder</span>
+      </a>
+
+      <a class="project" href="#" aria-label="Open project 05">
+        <h2 class="project-title">Project 05: Time Shift Dock</h2>
+        <span class="project-status">Status: Placeholder</span>
+      </a>
+    </main>
+  </body>
+</html>
